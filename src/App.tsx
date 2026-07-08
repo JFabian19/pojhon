@@ -49,6 +49,10 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [paraLlevar, setParaLlevar] = useState(false);
+  const [selectedBrosterItem, setSelectedBrosterItem] = useState<{
+    dish: Dish;
+    type: 'pierna' | 'pecho';
+  } | null>(null);
 
   // States for Birthday Form
   const [showBirthdayForm, setShowBirthdayForm] = useState(false);
@@ -106,6 +110,11 @@ export default function App() {
               items: dishes
                 .filter(d => {
                   const dCat = d.categoría || (d as any).Categoría || (d as any).categoria || (d as any).Categoria || '';
+                  const dName = d.nombre || (d as any).Nombre || '';
+                  const nameClean = dName.toLowerCase().trim();
+                  if (nameClean === '1/4 pierna broster' || nameClean === '1/4 pecho broster') {
+                    return false;
+                  }
                   return dCat === catName;
                 })
                 .map(d => {
@@ -153,6 +162,16 @@ export default function App() {
   const cartCount = useMemo(() => cart.reduce((acc, item) => acc + item.cantidad, 0), [cart]);
 
   const addToCart = (dish: Dish) => {
+    const dishNameLower = dish.nombre.toLowerCase().trim();
+    if (dishNameLower === 'pierna broster') {
+      setSelectedBrosterItem({ dish, type: 'pierna' });
+      return;
+    }
+    if (dishNameLower === 'pecho broster') {
+      setSelectedBrosterItem({ dish, type: 'pecho' });
+      return;
+    }
+
     setCart(prev => {
       const existing = prev.find(i => i.nombre === dish.nombre && i.precio === dish.precio);
       if (existing) {
@@ -164,6 +183,21 @@ export default function App() {
       }
       return [...prev, { nombre: dish.nombre, precio: dish.precio, cantidad: 1 }];
     });
+  };
+
+  const addBrosterOptionToCart = (optionName: string, price: string) => {
+    setCart(prev => {
+      const existing = prev.find(i => i.nombre === optionName && i.precio === price);
+      if (existing) {
+        return prev.map(i =>
+          (i.nombre === optionName && i.precio === price)
+            ? { ...i, cantidad: i.cantidad + 1 }
+            : i
+        );
+      }
+      return [...prev, { nombre: optionName, precio: price, cantidad: 1 }];
+    });
+    setSelectedBrosterItem(null);
   };
 
   const updateQuantity = (nombre: string, precio: string, delta: number) => {
@@ -771,6 +805,79 @@ export default function App() {
                   </button>
                 </form>
               )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {selectedBrosterItem && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ scale: 0.9, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.9, y: 20 }}
+              className="bg-white w-full max-w-sm rounded-[2rem] p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+            >
+              <button
+                onClick={() => setSelectedBrosterItem(null)}
+                className="absolute top-4 right-4 w-8 h-8 bg-gray-50 rounded-full flex items-center justify-center"
+              >
+                <X size={18} className="text-gray-400" />
+              </button>
+
+              <div className="flex flex-col items-center text-center mb-5 mt-2">
+                <div className="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center mb-3 text-secondary">
+                  <Utensils size={24} />
+                </div>
+                <h2 className="font-title text-2xl text-dark leading-none mb-2">Elija su opción</h2>
+                <p className="text-xs text-gray-500">
+                  Seleccione el tamaño para su {selectedBrosterItem.type === 'pierna' ? 'Pierna' : 'Pecho'} Broster.
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                <button
+                  onClick={() => {
+                    const name = selectedBrosterItem.type === 'pierna' ? 'Pierna Broster Normal' : 'Pecho Broster Normal';
+                    const price = selectedBrosterItem.type === 'pierna' ? 'S/ 9.00' : 'S/ 10.00';
+                    addBrosterOptionToCart(name, price);
+                  }}
+                  className="w-full bg-gray-50 hover:bg-gray-100 border border-gray-100 hover:border-gray-200 rounded-2xl p-4 flex justify-between items-center transition-all duration-200"
+                >
+                  <div className="text-left">
+                    <span className="font-dish font-bold text-dark block text-sm">
+                      {selectedBrosterItem.type === 'pierna' ? 'Pierna Broster Normal' : 'Pecho Broster Normal'}
+                    </span>
+                    <span className="text-[10px] text-gray-400 block mt-0.5">Porción individual estándar</span>
+                  </div>
+                  <span className="font-dish font-bold text-primary text-sm">
+                    {selectedBrosterItem.type === 'pierna' ? 'S/ 9.00' : 'S/ 10.00'}
+                  </span>
+                </button>
+
+                <button
+                  onClick={() => {
+                    const name = selectedBrosterItem.type === 'pierna' ? '1/4 de Pierna Broster' : '1/4 de Pecho Broster';
+                    const price = 'S/ 15.00';
+                    addBrosterOptionToCart(name, price);
+                  }}
+                  className="w-full bg-gray-50 hover:bg-gray-100 border border-gray-100 hover:border-gray-200 rounded-2xl p-4 flex justify-between items-center transition-all duration-200"
+                >
+                  <div className="text-left">
+                    <span className="font-dish font-bold text-dark block text-sm">
+                      {selectedBrosterItem.type === 'pierna' ? '1/4 de Pierna Broster' : '1/4 de Pecho Broster'}
+                    </span>
+                    <span className="text-[10px] text-gray-400 block mt-0.5">Cuarto de pollo brosterizado crujiente</span>
+                  </div>
+                  <span className="font-dish font-bold text-primary text-sm">S/ 15.00</span>
+                </button>
+              </div>
             </motion.div>
           </motion.div>
         )}

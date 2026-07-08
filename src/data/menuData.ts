@@ -86,61 +86,61 @@ export const DEFAULT_MENU_DATA: Category[] = [
         nombre: "Tallarín Verde + 1/8 a la Brasa",
         descripcion: "Incluye entrada de sopa wantan y chicha de cortesía.",
         precio: "S/ 10.00",
-        imagen: ""
+        imagen: "/tallarin_verde_1_8.jpg"
       },
       {
         nombre: "Tallarín Verde + Hígado Frito",
         descripcion: "Incluye entrada de sopa wantan y chicha de cortesía.",
         precio: "S/ 10.00",
-        imagen: ""
+        imagen: "/tallarin_verde_higado.jpg"
       },
       {
         nombre: "Tallarín Verde + Chuleta Frita",
         descripcion: "Incluye entrada de sopa wantan y chicha de cortesía.",
         precio: "S/ 10.00",
-        imagen: ""
+        imagen: "/tallarin_verde_chuleta.jpg"
       },
       {
         nombre: "Saltado de Pollo",
         descripcion: "Incluye entrada de sopa wantan y chicha de cortesía.",
         precio: "S/ 11.00",
-        imagen: ""
+        imagen: "/saltado_pollo.jpg"
       },
       {
         nombre: "Tallarín Saltado",
         descripcion: "Incluye entrada de sopa wantan y chicha de cortesía.",
         precio: "S/ 14.00",
-        imagen: ""
+        imagen: "/tallarin_saltado.jpg"
       },
       {
         nombre: "Brócoli Saltado",
         descripcion: "Incluye entrada de sopa wantan y chicha de cortesía.",
         precio: "S/ 11.00",
-        imagen: ""
+        imagen: "/brocoli_saltado.jpg"
       },
       {
         nombre: "Salchipapa",
         descripcion: "Incluye entrada de sopa wantan y chicha de cortesía.",
         precio: "S/ 10.00",
-        imagen: ""
+        imagen: "/salchipapa.jpg"
       },
       {
         nombre: "1/8 de Pollo a la Brasa",
         descripcion: "Incluye entrada de sopa wantan y chicha de cortesía.",
         precio: "S/ 10.00",
-        imagen: ""
+        imagen: "/pollo_1_8_menu.jpg"
       },
       {
         nombre: "Chuleta Frita con Papas",
         descripcion: "Incluye entrada de sopa wantan y chicha de cortesía.",
         precio: "S/ 10.00",
-        imagen: ""
+        imagen: "/chuleta_papas.png"
       },
       {
         nombre: "Chaufa de Pollo",
         descripcion: "Incluye entrada de sopa wantan y chicha de cortesía.",
         precio: "S/ 10.00",
-        imagen: ""
+        imagen: "/chaufa_pollo.jpg"
       }
     ]
   },
@@ -152,43 +152,43 @@ export const DEFAULT_MENU_DATA: Category[] = [
         nombre: "Chaufa de Pollo",
         descripcion: "Arroz chaufa clásico salteado al wok con trozos de pollo.",
         precio: "S/ 10.00",
-        imagen: ""
+        imagen: "/chaufa_pollo.jpg"
       },
       {
         nombre: "Chaufa de Carne",
         descripcion: "Arroz chaufa salteado al wok con trozos de carne de res.",
         precio: "S/ 14.00",
-        imagen: ""
+        imagen: "/chaufa_carne.jpg"
       },
       {
         nombre: "Chaufa de Chancho",
         descripcion: "Arroz chaufa salteado al wok con trozos de cerdo.",
         precio: "S/ 14.00",
-        imagen: ""
+        imagen: "/chaufa_chancho.jpg"
       },
       {
         nombre: "Chaufa de Cecina",
         descripcion: "Arroz chaufa salteado al wok con sabrosa cecina.",
         precio: "S/ 14.00",
-        imagen: ""
+        imagen: "/chaufa_cecina.jpg"
       },
       {
         nombre: "Chaufa a lo Pobre",
         descripcion: "Arroz chaufa servido con huevo montado y plátano frito.",
         precio: "S/ 15.00",
-        imagen: ""
+        imagen: "/chaufa_pobre.png"
       },
       {
         nombre: "Chaufa con Tortilla",
         descripcion: "Arroz chaufa coronado con una jugosa tortilla.",
         precio: "S/ 15.00",
-        imagen: ""
+        imagen: "/chaufa_tortilla.jpg"
       },
       {
         nombre: "Chaufa Especial",
         descripcion: "Arroz chaufa contundente con mezcla especial de carnes.",
         precio: "S/ 18.00",
-        imagen: ""
+        imagen: "/chaufa_especial.png"
       }
     ]
   },
@@ -200,25 +200,25 @@ export const DEFAULT_MENU_DATA: Category[] = [
         nombre: "Aeropuerto de Pollo",
         descripcion: "Combinación oriental de chaufa y fideos con pollo.",
         precio: "S/ 12.00",
-        imagen: ""
+        imagen: "/aeropuerto_pollo.jpg"
       },
       {
         nombre: "Aeropuerto de Carne",
         descripcion: "Combinación oriental de chaufa y fideos con carne de res.",
         precio: "S/ 15.00",
-        imagen: ""
+        imagen: "/aeropuerto_carne.jpg"
       },
       {
         nombre: "Aeropuerto de Chancho",
         descripcion: "Combinación oriental de chaufa y fideos con carne de cerdo.",
         precio: "S/ 15.00",
-        imagen: ""
+        imagen: "/aeropuerto_chancho.jpg"
       },
       {
         nombre: "Aeropuerto Especial",
         descripcion: "Combinación oriental de chaufa y fideos con mezcla especial de carnes.",
         precio: "S/ 18.00",
-        imagen: ""
+        imagen: "/aeropuerto_especial.jpg"
       }
     ]
   },
@@ -230,55 +230,55 @@ export const DEFAULT_MENU_DATA: Category[] = [
         nombre: "Combinado",
         descripcion: "Combinado clásico de chifa.",
         precio: "S/ 13.00",
-        imagen: ""
+        imagen: "/combinado.jpg"
       },
       {
         nombre: "Pollo con Verdura",
         descripcion: "Trozos de pollo salteados al wok con verduras orientales.",
         precio: "S/ 13.00",
-        imagen: ""
+        imagen: "/pollo_verdura.jpg"
       },
       {
         nombre: "Tallarín Chifa",
         descripcion: "Fideos salteados al wok con verduras y carnes.",
         precio: "S/ 14.00",
-        imagen: ""
+        imagen: "/tallarin_chifa.png"
       },
       {
         nombre: "Salvaje",
         descripcion: "Plato especial contundente.",
         precio: "S/ 13.00",
-        imagen: ""
+        imagen: "/salvaje.jpg"
       },
       {
         nombre: "Pollo Tipakay",
         descripcion: "Pollo en salsa dulce y agridulce oriental.",
         precio: "S/ 15.00",
-        imagen: ""
+        imagen: "/pollo_tipakay.jpg"
       },
       {
         nombre: "Pollo Limonkay",
         descripcion: "Pollo en salsa especial de limón.",
         precio: "S/ 15.00",
-        imagen: ""
+        imagen: "/pollo_limonkay.jpg"
       },
       {
         nombre: "Pollo Chijaukay",
         descripcion: "Pollo crocante bañado en salsa de ostión y mensi.",
         precio: "S/ 15.00",
-        imagen: ""
+        imagen: "/pollo_chijaukay.jpg"
       },
       {
         nombre: "Sopa Wantan",
         descripcion: "Clásica sopa ligera con wantanes rellenos.",
         precio: "S/ 6.00",
-        imagen: ""
+        imagen: "/sopa_wantan.png"
       },
       {
         nombre: "Sopa Wantan Especial",
         descripcion: "Sopa wantan contundente con carnes y verduras adicionales.",
         precio: "S/ 10.00",
-        imagen: ""
+        imagen: "/sopa_wantan_especial.png"
       }
     ]
   },
@@ -290,38 +290,27 @@ export const DEFAULT_MENU_DATA: Category[] = [
         nombre: "Alita Broster",
         descripcion: "Alita de pollo empanizada y frita, crujiente por fuera.",
         precio: "S/ 9.00",
-        imagen: ""
+        imagen: "/alita_broster.jpg"
       },
       {
         nombre: "Pierna Broster",
         descripcion: "Pierna de pollo empanizada y frita, crujiente por fuera.",
         precio: "S/ 9.00",
-        imagen: ""
+        imagen: "/pierna_broster.jpg"
       },
       {
         nombre: "Entrepierna Broster",
         descripcion: "Entrepierna de pollo empanizada y frita.",
         precio: "S/ 9.00",
-        imagen: ""
+        imagen: "/entrepierna_broster.jpg"
       },
       {
         nombre: "Pecho Broster",
         descripcion: "Pecho de pollo empanizado y frito.",
         precio: "S/ 10.00",
-        imagen: ""
+        imagen: "/pecho_broster.png"
       },
-      {
-        nombre: "1/4 Pierna Broster",
-        descripcion: "Cuarto de pierna brosterizado, muy crujiente.",
-        precio: "S/ 15.00",
-        imagen: ""
-      },
-      {
-        nombre: "1/4 Pecho Broster",
-        descripcion: "Cuarto de pecho brosterizado, muy crujiente.",
-        precio: "S/ 15.00",
-        imagen: ""
-      }
+
     ]
   },
   {
@@ -332,37 +321,37 @@ export const DEFAULT_MENU_DATA: Category[] = [
         nombre: "Salchipapa",
         descripcion: "Clásica combinación de hot dog y papas fritas.",
         precio: "S/ 8.00",
-        imagen: ""
+        imagen: "/salchipapa.jpg"
       },
       {
         nombre: "Salchorizo",
         descripcion: "Combinación de chorizo en rodajas y papas fritas.",
         precio: "S/ 10.00",
-        imagen: ""
+        imagen: "/salchorizo.png"
       },
       {
         nombre: "Salchimixto",
         descripcion: "Mezcla de embutidos con abundantes papas fritas.",
         precio: "S/ 12.00",
-        imagen: ""
+        imagen: "/salchimixto.jpg"
       },
       {
         nombre: "Salchipollo",
         descripcion: "Trozos de pollo acompañados de hot dog y papas fritas.",
         precio: "S/ 12.00",
-        imagen: ""
+        imagen: "/salchipollo.png"
       },
       {
         nombre: "Salchichaufa",
         descripcion: "Irresistible combinación de salchipapa con arroz chaufa.",
         precio: "S/ 12.00",
-        imagen: ""
+        imagen: "/salchichaufa.png"
       },
       {
         nombre: "Salchipapa a lo Pobre",
         descripcion: "Salchipapa coronada con huevo y plátano frito.",
         precio: "S/ 15.00",
-        imagen: ""
+        imagen: "/salchipapa_pobre.png"
       }
     ]
   },
@@ -374,19 +363,19 @@ export const DEFAULT_MENU_DATA: Category[] = [
         nombre: "Caldo Solo",
         descripcion: "Caldo de gallina sin presa, con fideos y huevo.",
         precio: "S/ 8.00",
-        imagen: ""
+        imagen: "/caldo_solo.jpg"
       },
       {
         nombre: "Caldo Presa Mediana",
         descripcion: "Sustancioso caldo de gallina con presa mediana.",
         precio: "S/ 10.00",
-        imagen: ""
+        imagen: "/caldo_presa_mediana.jpg"
       },
       {
         nombre: "Caldo Presa Grande",
         descripcion: "Sustancioso caldo de gallina con presa grande.",
         precio: "S/ 12.00",
-        imagen: ""
+        imagen: "/caldo_presa_grande.jpg"
       }
     ]
   },
@@ -398,19 +387,19 @@ export const DEFAULT_MENU_DATA: Category[] = [
         nombre: "Hamburguesa de Carne",
         descripcion: "Clásica hamburguesa de carne con papas fritas.",
         precio: "S/ 6.00",
-        imagen: ""
+        imagen: "/hamburguesa_carne.png"
       },
       {
         nombre: "Hamburguesa de Pollo",
         descripcion: "Hamburguesa de pollo con papas fritas.",
         precio: "S/ 6.00",
-        imagen: ""
+        imagen: "/hamburguesa_pollo.jpg"
       },
       {
         nombre: "Hamburguesa Royal",
         descripcion: "Hamburguesa con huevo frito y papas fritas.",
         precio: "S/ 10.00",
-        imagen: ""
+        imagen: "/hamburguesa_royal.png"
       }
     ]
   },
