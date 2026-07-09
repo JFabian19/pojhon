@@ -76,6 +76,15 @@ export default function App() {
     comentario: ''
   });
 
+  // States for Cream Selection
+  const [showCreamSelection, setShowCreamSelection] = useState(false);
+  const [selectedCreams, setSelectedCreams] = useState<Record<string, boolean>>({
+    'Mayonesa': false,
+    'Ketchup': false,
+    'Ají': false,
+    'Todas las cremas': false,
+  });
+
   useEffect(() => {
     const loadData = async () => {
       try {
@@ -232,6 +241,13 @@ export default function App() {
     if (paraLlevar) {
       message += `• 1 x Empaque para llevar (S/ 1.00)\n`;
     }
+    
+    const activeCreams = Object.entries(selectedCreams)
+      .filter(([_, selected]) => selected)
+      .map(([cream]) => cream);
+    const creamsText = activeCreams.length > 0 ? activeCreams.join(', ') : 'Sin cremas';
+    
+    message += `\n*Cremas:* ${creamsText}\n`;
     message += `\n*TOTAL: S/.${total.toFixed(2)}*`;
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank');
@@ -307,7 +323,7 @@ export default function App() {
 
   return (
     <div className="max-w-md mx-auto main-container min-h-screen relative shadow-2xl overflow-hidden flex flex-col font-sans">
-      <header className="sticky top-0 bg-white/95 backdrop-blur-md z-50 px-5 py-2 flex justify-between items-center border-b border-gray-100">
+      <header className="sticky top-0 bg-brand-green/95 backdrop-blur-md z-50 px-5 py-2 flex justify-between items-center border-b border-white/10">
         <div className="flex items-center">
           <img src="/logo.png" alt={RESTAURANTE_NAME} className="h-16 w-auto object-contain" />
         </div>
@@ -318,7 +334,7 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
               whileTap={{ scale: 0.95 }}
-              className="w-11 h-11 bg-primary/10 rounded-full flex items-center justify-center text-primary cursor-pointer"
+              className="w-11 h-11 bg-white/20 rounded-full flex items-center justify-center text-white cursor-pointer"
             >
               <Facebook size={22} />
             </motion.a>
@@ -329,7 +345,7 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
               whileTap={{ scale: 0.95 }}
-              className="w-11 h-11 bg-primary/10 rounded-full flex items-center justify-center text-primary cursor-pointer"
+              className="w-11 h-11 bg-white/20 rounded-full flex items-center justify-center text-white cursor-pointer"
             >
               <MapPin size={22} />
             </motion.a>
@@ -337,11 +353,11 @@ export default function App() {
           <motion.div
             onClick={() => cartCount > 0 && setShowSummary(true)}
             whileTap={{ scale: 0.95 }}
-            className="w-11 h-11 bg-primary/10 rounded-full flex items-center justify-center relative cursor-pointer"
+            className="w-11 h-11 bg-white/20 rounded-full flex items-center justify-center relative cursor-pointer"
           >
-            <ShoppingBag size={22} className="text-primary" />
+            <ShoppingBag size={22} className="text-white" />
             {cartCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-[20px] h-5 bg-secondary text-white rounded-full text-[10px] font-bold flex items-center justify-center px-1">
+              <span className="absolute -top-0.5 -right-0.5 min-w-[20px] h-5 bg-secondary text-dark rounded-full text-[10px] font-bold flex items-center justify-center px-1">
                 {cartCount}
               </span>
             )}
@@ -612,7 +628,7 @@ export default function App() {
                 </div>
               </div>
               <button
-                onClick={sendToWhatsApp}
+                onClick={() => setShowCreamSelection(true)}
                 className="w-full bg-[#25D366] text-white py-4 rounded-2xl flex items-center justify-center gap-3 shadow-xl shadow-green-100 hover:scale-[1.02] transition-transform font-bold"
               >
                 Enviar Pedido a WhatsApp
@@ -878,6 +894,110 @@ export default function App() {
                   <span className="font-dish font-bold text-primary text-sm">S/ 15.00</span>
                 </button>
               </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {showCreamSelection && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ scale: 0.9, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.9, y: 20 }}
+              className="bg-white w-full max-w-sm rounded-[2rem] p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+            >
+              <button
+                onClick={() => setShowCreamSelection(false)}
+                className="absolute top-4 right-4 w-8 h-8 bg-gray-50 rounded-full flex items-center justify-center"
+              >
+                <X size={18} className="text-gray-400" />
+              </button>
+
+              <div className="flex flex-col items-center text-center mb-5 mt-2">
+                <div className="w-12 h-12 bg-green-50 rounded-full flex items-center justify-center mb-3 text-brand-green">
+                  <Utensils size={24} />
+                </div>
+                <h2 className="font-title text-2xl text-dark leading-none mb-2">Selecciona tus cremas</h2>
+                <p className="text-xs text-gray-500">
+                  ¿Qué cremas deseas agregar a tu pedido?
+                </p>
+              </div>
+
+              <div className="space-y-3 mb-6">
+                {Object.keys(selectedCreams).map((cream) => (
+                  <button
+                    key={cream}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCreams((prev) => {
+                        if (cream === 'Todas las cremas') {
+                          const nextVal = !prev['Todas las cremas'];
+                          return {
+                            'Mayonesa': nextVal,
+                            'Ketchup': nextVal,
+                            'Ají': nextVal,
+                            'Todas las cremas': nextVal,
+                          };
+                        } else {
+                          const nextState = { ...prev, [cream]: !prev[cream] };
+                          const allOthersSelected = nextState['Mayonesa'] && nextState['Ketchup'] && nextState['Ají'];
+                          nextState['Todas las cremas'] = allOthersSelected;
+                          return nextState;
+                        }
+                      });
+                    }}
+                    className={`w-full border rounded-2xl p-4 flex justify-between items-center transition-all duration-200 text-left
+                      ${selectedCreams[cream]
+                        ? 'bg-brand-green/10 border-brand-green/30 text-dark shadow-sm'
+                        : 'bg-gray-50 hover:bg-gray-100 border-gray-100 text-dark'
+                      }`}
+                  >
+                    <div>
+                      <span className="font-dish font-bold block text-sm">
+                        {cream}
+                      </span>
+                      <span className="text-[10px] text-gray-400 block mt-0.5">
+                        {cream === 'Todas las cremas'
+                          ? 'Mayonesa, Ketchup y Ají'
+                          : cream === 'Ají'
+                          ? 'Picante y sabroso'
+                          : 'Acompañamiento clásico'}
+                      </span>
+                    </div>
+                    <div className={`w-6 h-6 rounded-full border flex items-center justify-center transition-colors duration-200
+                      ${selectedCreams[cream]
+                        ? 'bg-brand-green border-brand-green text-white'
+                        : 'border-gray-300 bg-white'
+                      }`}
+                    >
+                      {selectedCreams[cream] && (
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
+                          <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clipRule="evenodd" />
+                        </svg>
+                      )}
+                    </div>
+                  </button>
+                ))}
+              </div>
+
+              <button
+                onClick={() => {
+                  setShowCreamSelection(false);
+                  setShowSummary(false);
+                  sendToWhatsApp();
+                }}
+                className="w-full bg-[#25D366] text-white py-4 rounded-2xl flex items-center justify-center gap-3 shadow-xl shadow-green-100 hover:scale-[1.02] transition-transform font-bold"
+              >
+                Confirmar y Enviar Pedido
+                <ChevronRight size={20} />
+              </button>
             </motion.div>
           </motion.div>
         )}
